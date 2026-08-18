@@ -3,6 +3,7 @@ package com.distributedSystemsDesignPatterns.Order_poller.service;
 import com.distributedSystemsDesignPatterns.Order_poller.entity.Outbox;
 import com.distributedSystemsDesignPatterns.Order_poller.publisher.MessagePublisher;
 import com.distributedSystemsDesignPatterns.Order_poller.repository.OutboxRepository;
+import jakarta.transaction.Transactional;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.scheduling.annotation.EnableScheduling;
@@ -24,6 +25,7 @@ public class OrderPollerService {
 
 
     @Scheduled(fixedRate = 60000)
+    @Transactional
     public void pollOutboxMessagesAndPublish() {
 
         //1. fetch unprocessed record
