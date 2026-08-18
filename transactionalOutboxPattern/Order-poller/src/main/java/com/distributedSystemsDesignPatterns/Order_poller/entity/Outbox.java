@@ -1,4 +1,4 @@
-package com.distributedSystemsDesignPatterns.transactionalOutboxPattern.entity;
+package com.distributedSystemsDesignPatterns.Order_poller.entity;
 
 
 import jakarta.persistence.Entity;
